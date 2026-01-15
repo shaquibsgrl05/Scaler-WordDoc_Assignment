@@ -94,6 +94,7 @@ If you are developing a production application, we recommend using TypeScript wi
 
 🏗 Architecture Overview
 
+```
 src/
  ├── editor/
  │    ├── OpenWordEditor.jsx        # Main editor + pagination logic
@@ -109,7 +110,7 @@ src/
  │
  ├── App.jsx
  └── main.jsx
-
+```
 
  🗂 Data Model (Backend-Ready)
 
@@ -173,6 +174,7 @@ This project demonstrates:
 🏗 OpenWord – Architecture Diagrams
 1️⃣ High-Level Architecture
 
+```
 ┌──────────────────────────────┐
 │          Browser UI          │
 │   (React + Vite Application) │
@@ -203,3 +205,4 @@ This project demonstrates:
 │  - Debounced Saves           │
 │  - Backend-ready Payload     │
 └──────────────────────────────┘
+```
