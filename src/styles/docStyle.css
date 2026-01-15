@@ -1,0 +1,238 @@
+:root {
+  --page-w: 794px;
+  --page-h: 1123px;
+  --page-margin: 72px;
+  --header-h: 56px;
+  --footer-h: 56px;
+}
+
+body {
+  margin: 0;
+  font-family: Nunito, Arial, sans-serif;
+  background: #f3f4f6;
+}
+
+.openword-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 10px;
+  border-right: 1px solid #eee;
+}
+
+.toolbar-right {
+  margin-left: auto;
+}
+
+.page-indicator {
+  font-size: 13px;
+  color: #374151;
+}
+
+.toolbar button {
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.toolbar button.active {
+  border-color: #111827;
+}
+
+.toolbar select {
+  border: 1px solid #e5e7eb;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.mini input[type="color"] {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.page-area {
+  position: relative;
+  overflow: auto;
+  padding: 24px 0;
+  flex: 1;
+}
+
+.page-overlay {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 24px;
+  pointer-events: none; /* important: selection/copy remains in the real editor */
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+  margin: 0 auto 18px auto;
+  position: relative;
+}
+
+.page-header {
+  position: absolute;
+  left: var(--page-margin);
+  right: var(--page-margin);
+  top: 18px;
+  height: var(--header-h);
+  color: #374151;
+  font-size: 12px;
+  overflow: hidden;
+}
+
+.page-footer {
+  position: absolute;
+  left: var(--page-margin);
+  right: var(--page-margin);
+  bottom: 18px;
+  height: var(--footer-h);
+  color: #374151;
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.page-number {
+  font-size: 12px;
+  color: #111827;
+}
+
+.page-body {
+  position: absolute;
+  left: var(--page-margin);
+  right: var(--page-margin);
+  top: calc(var(--page-margin) + var(--header-h));
+  bottom: calc(var(--page-margin) + var(--footer-h));
+  border: 1px dashed rgba(0,0,0,0.05);
+  border-radius: 10px;
+}
+
+.editor-wrap {
+  width: var(--page-w);
+  margin: 0 auto;
+  position: relative;
+  z-index: 5;
+  /* Push the editor text inside the page body area */
+  padding:
+    calc(var(--page-margin) + var(--header-h))
+    var(--page-margin)
+    calc(var(--page-margin) + var(--footer-h))
+    var(--page-margin);
+  min-height: var(--page-h);
+}
+
+/* TipTap editor surface */
+.openword-editor {
+  outline: none;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Page break styling */
+.page-break {
+  margin: 18px 0;
+  height: 1px;
+  background: #e5e7eb;
+  position: relative;
+}
+
+.page-break::after {
+  content: "Page Break";
+  position: absolute;
+  left: 0;
+  top: -12px;
+  font-size: 11px;
+  color: #6b7280;
+  background: #f9fafb;
+  padding: 2px 6px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Bubble menu */
+.bubble {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background: #111827;
+  border-radius: 10px;
+}
+
+.bubble button {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.bubble button.active {
+  border-color: white;
+}
+
+/* Header/footer panel */
+.hf-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+}
+
+.hf-title {
+  font-size: 12px;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.hf textarea {
+  width: 100%;
+  min-height: 70px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
